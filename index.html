@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALHARBI TRAVEL — Travel Agency ERP & Accounting System</title>
-  <!-- Google Fonts & Material Icons -->
+  <title>ALHARBI TRAVEL â€” Travel Agency ERP & Accounting System</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-  <!-- Charts, Barcode, QR Code & Excel/PDF Export Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -19,15 +18,11 @@
       --navy-dark: #091a30;
       --blue: #1d4ed8;
       --blue-light: #eff6ff;
-      --sky: #0284c7;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --success: #16a34a;
-      --warning: #d97706;
-      --danger: #dc2626;
       --shadow: 0 10px 25px -5px rgba(15, 41, 74, 0.08), 0 4px 10px -2px rgba(15, 41, 74, 0.04);
     }
     body.dark-mode {
@@ -75,7 +70,6 @@
     .login-card h1 { font-size: 26px; font-weight: 800; color: #0f294a; }
     .login-card p.sub { color: #64748b; font-size: 13px; margin-top: 4px; margin-bottom: 24px; }
 
-    /* FORM CONTROLS */
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: inherit; }
     .form-control {
@@ -87,7 +81,6 @@
       color: var(--text);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s;
     }
     .login-card .form-control { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
     .form-control:focus { border-color: var(--blue); }
@@ -101,14 +94,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
+      gap: 6px;
+      padding: 10px 16px;
       border-radius: 10px;
       border: none;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
-      transition: transform 0.12s, opacity 0.2s;
+      transition: transform 0.12s;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: linear-gradient(135deg, #0f294a, #1d4ed8); color: #fff; }
@@ -116,9 +109,9 @@
     .btn-warning { background: #d97706; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
-    /* APP LAYOUT */
+    /* SIDEBAR & LAYOUT */
     #appShell { display: none; min-height: 100vh; }
     .sidebar {
       position: fixed;
@@ -144,7 +137,7 @@
       border-radius: 12px;
       background: linear-gradient(135deg, #38bdf8, #1d4ed8);
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px;
+      color: #ffffff;
     }
     .nav-list { padding: 12px 10px; flex: 1; }
     .nav-item {
@@ -166,40 +159,19 @@
     }
     .nav-item.active { border-left: 4px solid #38bdf8; }
 
-    /* SIDEBAR MINI SLIDESHOW (4-5 PHOTOS) */
     .sidebar-slider {
       margin: 10px 12px 16px;
       border-radius: 14px;
       overflow: hidden;
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.15);
-      position: relative;
     }
-    .sidebar-slider img {
-      width: 100%;
-      height: 125px;
-      object-fit: cover;
-      display: block;
-    }
-    .slider-caption {
-      padding: 8px 10px;
-      font-size: 11px;
-      background: rgba(9, 26, 48, 0.9);
-    }
-    .slider-dots {
-      display: flex;
-      gap: 4px;
-      justify-content: center;
-      padding-bottom: 6px;
-      background: rgba(9, 26, 48, 0.9);
-    }
-    .slider-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: rgba(255,255,255,0.35); cursor: pointer;
-    }
+    .sidebar-slider img { width: 100%; height: 125px; object-fit: cover; display: block; }
+    .slider-caption { padding: 8px 10px; font-size: 11px; background: rgba(9, 26, 48, 0.9); }
+    .slider-dots { display: flex; gap: 4px; justify-content: center; padding-bottom: 6px; background: rgba(9, 26, 48, 0.9); }
+    .slider-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; }
     .slider-dot.active { background: #38bdf8; width: 14px; border-radius: 4px; }
 
-    /* MAIN CONTENT & TOPBAR */
     .main-wrap { margin-left: 270px; min-height: 100vh; display: flex; flex-direction: column; }
     .topbar {
       background: var(--card);
@@ -214,9 +186,8 @@
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
     .menu-toggle { display: none; background: none; border: none; color: var(--text); cursor: pointer; }
-    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
 
-    /* FLIGHT REMINDER BELL (2 DAYS BEFORE FLIGHT) */
     .bell-wrap { position: relative; }
     .bell-btn {
       background: var(--blue-light);
@@ -239,9 +210,7 @@
       border-radius: 999px;
       display: flex; align-items: center; justify-content: center;
       padding: 0 5px;
-      animation: pulse 1.8s infinite;
     }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
     .bell-dropdown {
       display: none;
       position: absolute;
@@ -259,7 +228,6 @@
     .bell-head { background: var(--navy); color: #fff; padding: 12px 14px; font-weight: 700; font-size: 13px; }
     .bell-item { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
 
-    /* CARDS & TABLES */
     .content-area { padding: 24px; max-width: 1440px; width: 100%; margin: 0 auto; }
     .card {
       background: var(--card);
@@ -276,6 +244,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
     }
     .kpi-grid {
@@ -290,8 +259,6 @@
       border-radius: 16px;
       padding: 18px;
       box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
     }
     .kpi-icon {
       width: 42px; height: 42px;
@@ -318,10 +285,10 @@
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
+      vertical-align: middle;
     }
     table.erp-table tr:hover { background: var(--blue-light); }
 
-    /* EMOJI STATUS BADGES */
     .badge-status {
       display: inline-flex;
       align-items: center;
@@ -338,7 +305,6 @@
     .st-REFUNDED { background: #f3e8ff; color: #6b21a8; }
     .st-CANCELLED { background: #f1f5f9; color: #334155; }
 
-    /* EMOJI CELEBRATION MODAL / TOAST */
     #emojiModal {
       display: none;
       position: fixed;
@@ -358,12 +324,9 @@
       width: 100%;
       text-align: center;
       box-shadow: 0 25px 50px rgba(0,0,0,0.35);
-      animation: popIn 0.25s ease;
     }
-    @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .big-emoji { font-size: 56px; margin-bottom: 10px; display: block; }
+    .big-emoji { font-size: 54px; margin-bottom: 10px; display: block; }
 
-    /* ADMIN EDIT MODAL */
     #editBookingModal {
       display: none;
       position: fixed;
@@ -385,7 +348,6 @@
       overflow-y: auto;
     }
 
-    /* A4 PRINTABLE INVOICE */
     #invoicePaper {
       background: #ffffff;
       color: #0f172a;
@@ -412,12 +374,12 @@
 </head>
 <body>
 
-<!-- ==================== 1. LOGIN VIEW ==================== -->
+<!-- ==================== LOGIN VIEW ==================== -->
 <div id="loginView">
   <div class="login-card">
-    <div class="brand-pill">?? JEDDAH HEAD OFFICE • 0596665234</div>
+    <div class="brand-pill" id="loginPill"></div>
     <h1>ALHARBI TRAVEL</h1>
-    <p class="sub">Enterprise Ticketing, Accounting & Invoice Management ERP</p>
+    <p class="sub">Enterprise Ticketing, Accounting &amp; Invoice Management ERP</p>
 
     <form id="loginForm">
       <div class="form-group">
@@ -442,15 +404,14 @@
   </div>
 </div>
 
-<!-- ==================== 2. MAIN ERP APPLICATION SHELL ==================== -->
+<!-- ==================== MAIN APP SHELL ==================== -->
 <div id="appShell">
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <div class="logo-box">??</div>
+      <div class="logo-box"><span class="material-icons-round">flight</span></div>
       <div>
         <div style="font-weight:800;font-size:15px;letter-spacing:0.5px;">ALHARBI TRAVEL</div>
-        <div style="font-size:11px;color:#93c5fd;">Jeddah • 0596665234</div>
+        <div style="font-size:11px;color:#93c5fd;">Jeddah &bull; 0596665234</div>
       </div>
     </div>
 
@@ -492,25 +453,23 @@
         <span class="material-icons-round">manage_accounts</span> User Management
       </div>
       <div class="nav-item admin-only" data-tab="settingsTab" onclick="switchTab('settingsTab', this)">
-        <span class="material-icons-round">settings</span> Settings & Slideshow
+        <span class="material-icons-round">settings</span> Settings &amp; Slideshow
       </div>
       <div class="nav-item" onclick="handleLogout()" style="color:#fca5a5;margin-top:8px;">
         <span class="material-icons-round">logout</span> Logout
       </div>
     </nav>
 
-    <!-- SIDEBAR MINI SLIDESHOW (4-5 TRAVEL PHOTOS) -->
     <div class="sidebar-slider" id="sidebarSlider">
       <img id="slideImg" src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80" alt="Alharbi Travel">
       <div class="slider-caption">
-        <div id="slideTitle" style="font-weight:800;color:#fff;">Umrah & Hajj Packages</div>
-        <div id="slideSub" style="color:#cbd5e1;font-size:10px;">Jeddah • 0596665234</div>
+        <div id="slideTitle" style="font-weight:800;color:#fff;">Umrah &amp; Hajj Packages</div>
+        <div id="slideSub" style="color:#cbd5e1;font-size:10px;">Jeddah &bull; 0596665234</div>
       </div>
       <div class="slider-dots" id="sliderDots"></div>
     </div>
   </aside>
 
-  <!-- MAIN AREA -->
   <div class="main-wrap">
     <header class="topbar">
       <div class="topbar-left">
@@ -524,19 +483,17 @@
       </div>
 
       <div class="topbar-right">
-        <!-- FLIGHT REMINDER BELL (2 DAYS BEFORE FLIGHT) -->
         <div class="bell-wrap">
           <button class="bell-btn" onclick="toggleBellDropdown()" title="2-Day Flight Reminders">
             <span class="material-icons-round">notifications_active</span>
             <span class="bell-badge" id="bellCount">0</span>
           </button>
           <div class="bell-dropdown" id="bellDropdown">
-            <div class="bell-head">?? Upcoming Flights (Next 48 Hours)</div>
+            <div class="bell-head" id="bellHeadTitle"></div>
             <div id="bellList" style="max-height:300px;overflow-y:auto;"></div>
           </div>
         </div>
 
-        <!-- LIGHT / DARK MODE TOGGLE -->
         <button class="btn btn-outline btn-sm" onclick="toggleDarkMode()" title="Switch Theme">
           <span class="material-icons-round" id="themeIcon">dark_mode</span>
         </button>
@@ -545,11 +502,11 @@
 
     <div class="content-area">
 
-      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <!-- DASHBOARD -->
       <section id="dashboardTab" class="section-view active">
         <div class="card" style="padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <strong>?? Date Filter:</strong>
+            <strong id="lblDateFilter"></strong>
             <select id="dashDateFilter" class="form-control" style="width:auto;" onchange="onDashFilterChange()">
               <option value="THIS_MONTH">This Month</option>
               <option value="TODAY">Today</option>
@@ -562,77 +519,50 @@
             <button class="btn btn-primary btn-sm" onclick="loadDashboard()">Apply</button>
           </div>
           <div class="admin-only">
-            <button class="btn btn-outline btn-sm" onclick="triggerRemindersManual()">?? Run 2-Day Reminder Check</button>
+            <button class="btn btn-outline btn-sm" id="btnReminderCheck" onclick="triggerRemindersManual()"></button>
           </div>
         </div>
 
         <div class="kpi-grid" id="kpiGrid"></div>
 
         <div class="grid-2">
-          <div class="card"><div class="card-title">?? Daily Sales (SAR)</div><canvas id="dailySalesChart" height="150"></canvas></div>
-          <div class="card"><div class="card-title">?? Booking Status Breakdown</div><canvas id="bookingStatusChart" height="150"></canvas></div>
+          <div class="card"><div class="card-title" id="titleDailyChart"></div><canvas id="dailySalesChart" height="150"></canvas></div>
+          <div class="card"><div class="card-title" id="titleStatusChart"></div><canvas id="bookingStatusChart" height="150"></canvas></div>
         </div>
         <div class="grid-2 admin-only" id="adminExtraCharts">
-          <div class="card"><div class="card-title">?? Monthly Profit Trend (SAR)</div><canvas id="monthlyProfitChart" height="150"></canvas></div>
-          <div class="card"><div class="card-title">?? Agent Performance (SAR)</div><canvas id="agentChart" height="150"></canvas></div>
-          <div class="card"><div class="card-title">?? Supplier Sales Distribution</div><canvas id="supplierChart" height="150"></canvas></div>
-          <div class="card"><div class="card-title">?? Cash vs Bank Balance (SAR)</div><canvas id="cashBankChart" height="150"></canvas></div>
+          <div class="card"><div class="card-title" id="titleMonthlyChart"></div><canvas id="monthlyProfitChart" height="150"></canvas></div>
+          <div class="card"><div class="card-title" id="titleAgentChart"></div><canvas id="agentChart" height="150"></canvas></div>
+          <div class="card"><div class="card-title" id="titleSupplierChart"></div><canvas id="supplierChart" height="150"></canvas></div>
+          <div class="card"><div class="card-title" id="titleCashBankChart"></div><canvas id="cashBankChart" height="150"></canvas></div>
         </div>
 
         <div class="card">
-          <div class="card-title">?? Recent Ticket Bookings</div>
+          <div class="card-title" id="titleRecentBookings"></div>
           <div class="table-wrap" id="dashRecentTable"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: NEW TICKET BOOKING ==================== -->
+      <!-- NEW BOOKING -->
       <section id="newBookingTab" class="section-view">
         <div class="card">
-          <div class="card-title">?? New Ticket Booking & Instant Invoice Generator</div>
+          <div class="card-title" id="titleNewBooking"></div>
           <form id="bookingForm">
             <div class="grid-3">
-              <div class="form-group">
-                <label>Booking Date (Auto)</label>
-                <input type="text" id="bkDate" class="form-control" readonly />
-              </div>
-              <div class="form-group">
-                <label>Invoice Number (Auto-Increment)</label>
-                <input type="text" value="Auto-Generated (e.g. AHT01)" class="form-control" readonly />
-              </div>
-              <div class="form-group">
-                <label>Booking Agent</label>
-                <input type="text" id="bkAgentName" class="form-control" readonly />
-              </div>
+              <div class="form-group"><label>Booking Date (Auto)</label><input type="text" id="bkDate" class="form-control" readonly /></div>
+              <div class="form-group"><label>Invoice Number (Auto-Increment)</label><input type="text" value="Auto-Generated (e.g. AHT01)" class="form-control" readonly /></div>
+              <div class="form-group"><label>Booking Agent</label><input type="text" id="bkAgentName" class="form-control" readonly /></div>
             </div>
 
             <div class="grid-3">
-              <div class="form-group">
-                <label>Passenger Full Name *</label>
-                <input type="text" id="bkPaxName" class="form-control" required placeholder="e.g. MOHAMMED ALHARBI" />
-              </div>
-              <div class="form-group">
-                <label>Passenger Mobile Number *</label>
-                <input type="text" id="bkPaxMobile" class="form-control" required placeholder="05XXXXXXXX" />
-              </div>
-              <div class="form-group">
-                <label>Airline Name *</label>
-                <input type="text" id="bkAirline" class="form-control" required placeholder="e.g. SAUDIA / FLYNAS / EMIRATES" />
-              </div>
+              <div class="form-group"><label>Passenger Full Name *</label><input type="text" id="bkPaxName" class="form-control" required placeholder="e.g. MOHAMMED ALHARBI" /></div>
+              <div class="form-group"><label>Passenger Mobile Number *</label><input type="text" id="bkPaxMobile" class="form-control" required placeholder="05XXXXXXXX" /></div>
+              <div class="form-group"><label>Airline Name *</label><input type="text" id="bkAirline" class="form-control" required placeholder="e.g. SAUDIA / FLYNAS / PIA" /></div>
             </div>
 
             <div class="grid-4">
-              <div class="form-group">
-                <label>PNR Number * (No Duplicates)</label>
-                <input type="text" id="bkPnr" class="form-control" required placeholder="6-Char PNR" style="text-transform:uppercase;" />
-              </div>
-              <div class="form-group">
-                <label>Ticket Number (No Duplicates)</label>
-                <input type="text" id="bkTicketNo" class="form-control" placeholder="e.g. 065-1234567890" />
-              </div>
-              <div class="form-group">
-                <label>Travel Date *</label>
-                <input type="date" id="bkTravelDate" class="form-control" required />
-              </div>
+              <div class="form-group"><label>PNR Number * (No Duplicates)</label><input type="text" id="bkPnr" class="form-control" required placeholder="6-Char PNR" style="text-transform:uppercase;" /></div>
+              <div class="form-group"><label>Ticket Number (No Duplicates)</label><input type="text" id="bkTicketNo" class="form-control" placeholder="e.g. 065-1234567890" /></div>
+              <div class="form-group"><label>Travel Date *</label><input type="date" id="bkTravelDate" class="form-control" required /></div>
               <div class="form-group">
                 <label>Journey Type *</label>
                 <select id="bkJourneyType" class="form-control" onchange="toggleReturnDate()">
@@ -643,14 +573,8 @@
             </div>
 
             <div class="grid-3">
-              <div class="form-group" id="returnDateGroup" style="display:none;">
-                <label>Return Date *</label>
-                <input type="date" id="bkReturnDate" class="form-control" />
-              </div>
-              <div class="form-group">
-                <label>Supplier Selection *</label>
-                <select id="bkSupplier" class="form-control" required></select>
-              </div>
+              <div class="form-group" id="returnDateGroup" style="display:none;"><label>Return Date *</label><input type="date" id="bkReturnDate" class="form-control" /></div>
+              <div class="form-group"><label>Supplier Selection *</label><select id="bkSupplier" class="form-control" required></select></div>
               <div class="form-group">
                 <label>Payment Method *</label>
                 <select id="bkPayMethod" class="form-control" onchange="toggleBookingBank()">
@@ -661,62 +585,33 @@
             </div>
 
             <div class="grid-2" id="bkBankFields" style="display:none;">
-              <div class="form-group">
-                <label>Saudi Bank Name</label>
-                <input type="text" id="bkBankName" class="form-control" placeholder="Al Rajhi / SNB / Riyad Bank" />
-              </div>
-              <div class="form-group">
-                <label>Transfer Reference No</label>
-                <input type="text" id="bkRefNo" class="form-control" placeholder="Transaction ID" />
-              </div>
+              <div class="form-group"><label>Saudi Bank Name</label><input type="text" id="bkBankName" class="form-control" placeholder="Al Rajhi / SNB / Riyad Bank" /></div>
+              <div class="form-group"><label>Transfer Reference No</label><input type="text" id="bkRefNo" class="form-control" placeholder="Transaction ID" /></div>
             </div>
 
             <div class="grid-4">
-              <div class="form-group">
-                <label>Net Amount (SAR) *</label>
-                <input type="number" step="0.01" min="0" id="bkNet" class="form-control" required oninput="calcBookingLive()" />
-              </div>
-              <div class="form-group">
-                <label>Sale Amount (SAR) *</label>
-                <input type="number" step="0.01" min="0.01" id="bkSale" class="form-control" required oninput="calcBookingLive()" />
-              </div>
-              <div class="form-group">
-                <label>Amount Received (SAR)</label>
-                <input type="number" step="0.01" min="0" id="bkReceived" class="form-control" value="0" oninput="calcBookingLive()" />
-              </div>
-              <div class="form-group">
-                <label>Live Profit / Customer Pending</label>
-                <input type="text" id="bkCalcPreview" class="form-control" readonly style="font-weight:800;color:#16a34a;" value="Profit: 0.00 | Pending: 0.00 SAR" />
-              </div>
+              <div class="form-group"><label>Net Amount (SAR) *</label><input type="number" step="0.01" min="0" id="bkNet" class="form-control" required oninput="calcBookingLive()" /></div>
+              <div class="form-group"><label>Sale Amount (SAR) *</label><input type="number" step="0.01" min="0.01" id="bkSale" class="form-control" required oninput="calcBookingLive()" /></div>
+              <div class="form-group"><label>Amount Received (SAR)</label><input type="number" step="0.01" min="0" id="bkReceived" class="form-control" value="0" oninput="calcBookingLive()" /></div>
+              <div class="form-group"><label>Live Profit / Customer Pending</label><input type="text" id="bkCalcPreview" class="form-control" readonly style="font-weight:800;color:#16a34a;" value="Profit: 0.00 | Pending: 0.00 SAR" /></div>
             </div>
 
-            <div class="form-group">
-              <label>Remarks</label>
-              <input type="text" id="bkRemarks" class="form-control" placeholder="Sector, baggage, or special notes..." />
-            </div>
+            <div class="form-group"><label>Remarks</label><input type="text" id="bkRemarks" class="form-control" placeholder="Sector, baggage, or special notes..." /></div>
 
             <button type="submit" class="btn btn-primary" style="padding:13px 26px;">
-              <span class="material-icons-round">check_circle</span> Confirm Booking & Generate Invoice
+              <span class="material-icons-round">check_circle</span> Confirm Booking &amp; Generate Invoice
             </button>
           </form>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: ALL BOOKINGS (WITH ADMIN EDIT/DELETE) ==================== -->
+      <!-- ALL BOOKINGS -->
       <section id="allBookingsTab" class="section-view">
         <div class="card">
           <div class="card-title">
-            <span>?? Ticket Bookings Register</span>
+            <span id="titleAllBookings"></span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <select id="filterBookingStatus" class="form-control" style="width:auto;" onchange="loadAllBookings()">
-                <option value="ALL">All Statuses</option>
-                <option value="PAID">? PAID</option>
-                <option value="PARTIAL">? PARTIAL</option>
-                <option value="UNPAID">? UNPAID</option>
-                <option value="REFUND PENDING">?? REFUND PENDING</option>
-                <option value="REFUNDED">?? REFUNDED</option>
-                <option value="CANCELLED">?? CANCELLED</option>
-              </select>
+              <select id="filterBookingStatus" class="form-control" style="width:auto;" onchange="loadAllBookings()"></select>
               <button class="btn btn-outline btn-sm" onclick="loadAllBookings()">Refresh</button>
             </div>
           </div>
@@ -724,24 +619,20 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: CUSTOMER PAYMENTS ==================== -->
+      <!-- CUSTOMER PAYMENTS -->
       <section id="customerPaymentTab" class="section-view">
         <div class="card">
-          <div class="card-title">?? Record Customer Payment</div>
+          <div class="card-title" id="titleCustPay"></div>
           <div style="display:flex;gap:10px;margin-bottom:18px;">
             <input type="text" id="cpSearchQuery" class="form-control" placeholder="Search by Invoice No (AHT01), PNR, or Mobile..." />
             <button type="button" class="btn btn-primary" onclick="lookupForCustomerPayment()">Search</button>
           </div>
-
           <div id="cpBookingSummary" style="display:none;background:var(--blue-light);padding:14px;border-radius:12px;margin-bottom:18px;font-size:13.5px;"></div>
 
           <form id="customerPaymentForm">
             <input type="hidden" id="cpInvoiceNo" />
             <div class="grid-3">
-              <div class="form-group">
-                <label>Payment Amount (SAR) *</label>
-                <input type="number" step="0.01" min="0.01" id="cpAmount" class="form-control" required />
-              </div>
+              <div class="form-group"><label>Payment Amount (SAR) *</label><input type="number" step="0.01" min="0.01" id="cpAmount" class="form-control" required /></div>
               <div class="form-group">
                 <label>Payment Method *</label>
                 <select id="cpMethod" class="form-control" onchange="document.getElementById('cpBankRow').style.display = this.value==='BANK TRANSFER'?'grid':'none'">
@@ -767,32 +658,32 @@
         </div>
 
         <div class="card">
-          <div class="card-title">?? Customer Payment Transactions</div>
+          <div class="card-title" id="titleCustPayHist"></div>
           <div class="table-wrap" id="custPaymentsTable"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 5: SUPPLIER MANAGEMENT (ADMIN) ==================== -->
+      <!-- SUPPLIER MANAGEMENT -->
       <section id="supplierMgmtTab" class="section-view admin-only">
         <div class="card">
-          <div class="card-title">?? Add New Supplier</div>
+          <div class="card-title" id="titleAddSup"></div>
           <form id="addSupplierForm" class="grid-4">
             <input type="text" id="supNewName" class="form-control" placeholder="Supplier Name *" required />
             <input type="text" id="supNewContact" class="form-control" placeholder="Contact Person" />
             <input type="text" id="supNewMobile" class="form-control" placeholder="Mobile Number" />
-            <button type="submit" class="btn btn-primary">+ Create Supplier & Ledger</button>
+            <button type="submit" class="btn btn-primary">+ Create Supplier &amp; Ledger</button>
           </form>
         </div>
         <div class="card">
-          <div class="card-title">?? Supplier Balances & Dedicated Sheets</div>
+          <div class="card-title" id="titleSupBal"></div>
           <div class="table-wrap" id="suppliersTable"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 6: SUPPLIER PAYMENTS (ADMIN) ==================== -->
+      <!-- SUPPLIER PAYMENTS -->
       <section id="supplierPaymentTab" class="section-view admin-only">
         <div class="card">
-          <div class="card-title">?? Record Supplier Payment</div>
+          <div class="card-title" id="titleSupPay"></div>
           <form id="supplierPaymentForm">
             <div class="grid-3">
               <div class="form-group"><label>Supplier *</label><select id="spSupplierSelect" class="form-control" required></select></div>
@@ -820,15 +711,15 @@
           </form>
         </div>
         <div class="card">
-          <div class="card-title">?? Supplier Double-Entry Ledger</div>
+          <div class="card-title" id="titleSupLed"></div>
           <div class="table-wrap" id="supplierLedgerTable"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 7: REFUND MANAGEMENT ==================== -->
+      <!-- REFUND MANAGEMENT -->
       <section id="refundTab" class="section-view">
         <div class="card">
-          <div class="card-title">?? Ticket Refund & Cancellation Processor</div>
+          <div class="card-title" id="titleRefund"></div>
           <div style="display:flex;gap:10px;margin-bottom:16px;">
             <input type="text" id="rfSearchQuery" class="form-control" placeholder="Enter Invoice No, PNR, Ticket No, or Mobile..." />
             <button type="button" class="btn btn-primary" onclick="lookupForRefund()">Retrieve Ticket</button>
@@ -854,32 +745,32 @@
               </div>
               <div class="form-group"><label>Remarks</label><input type="text" id="rfRemarks" class="form-control" /></div>
             </div>
-            <button type="submit" class="btn btn-warning">Process Refund & Update Ledgers</button>
+            <button type="submit" class="btn btn-warning">Process Refund &amp; Update Ledgers</button>
           </form>
         </div>
 
         <div class="card">
-          <div class="card-title">?? Refund Records</div>
+          <div class="card-title" id="titleRefundList"></div>
           <div class="table-wrap" id="refundsTable"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 8: INVOICE GENERATOR (A4 + BARCODE + QR) ==================== -->
+      <!-- INVOICE GENERATOR -->
       <section id="invoiceTab" class="section-view">
         <div class="card">
-          <div class="card-title">?? Search & Print Official A4 Invoice</div>
+          <div class="card-title" id="titleInvoice"></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <input type="text" id="invSearchInput" class="form-control" style="max-width:320px;" placeholder="Invoice No (AHT01), PNR, or Ticket No" />
             <button class="btn btn-primary" onclick="fetchInvoiceForPrint()">Load Invoice</button>
-            <button class="btn btn-success" onclick="window.print()">??? Print A4 / Download PDF</button>
-            <button class="btn btn-outline" onclick="shareInvoiceWhatsApp()">?? Share Invoice</button>
+            <button class="btn btn-success" id="btnPrintInv" onclick="window.print()"></button>
+            <button class="btn btn-outline" id="btnShareInv" onclick="shareInvoiceWhatsApp()"></button>
           </div>
         </div>
 
         <div id="invoicePaper" style="display:none;">
           <div style="background:#0f294a;color:#fff;padding:22px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div>
-              <h2 style="font-size:24px;letter-spacing:1px;">?? ALHARBI TRAVEL</h2>
+              <h2 style="font-size:24px;letter-spacing:1px;">ALHARBI TRAVEL</h2>
               <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">Mob: 0596665234 &nbsp;|&nbsp; Office: Jeddah, Saudi Arabia</div>
               <div style="font-size:12px;color:#93c5fd;margin-top:2px;">Agent: <span id="pInvAgent"></span></div>
             </div>
@@ -896,9 +787,7 @@
               <div style="font-size:16px;font-weight:800;" id="pPaxName"></div>
               <div style="font-size:13px;color:#334155;">Mobile: <span id="pPaxMobile"></span></div>
             </div>
-            <div>
-              <svg id="invBarcode"></svg>
-            </div>
+            <div><svg id="invBarcode"></svg></div>
           </div>
 
           <table style="width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13.5px;">
@@ -936,15 +825,15 @@
           </div>
 
           <div style="margin-top:34px;padding-top:12px;border-top:1px solid #cbd5e1;text-align:center;font-size:11.5px;color:#64748b;">
-            ALHARBI TRAVEL • Office: Jeddah • Mobile: 0596665234 • Thank you for flying with us!
+            ALHARBI TRAVEL &bull; Office: Jeddah &bull; Mobile: 0596665234 &bull; Thank you for flying with us!
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 9: UNIVERSAL CUSTOMER SEARCH ==================== -->
+      <!-- UNIVERSAL SEARCH -->
       <section id="searchTab" class="section-view">
         <div class="card">
-          <div class="card-title">?? Universal Booking, Payment & Refund Search</div>
+          <div class="card-title" id="titleSearch"></div>
           <div style="display:flex;gap:10px;">
             <input type="text" id="uniSearchInput" class="form-control" placeholder="Search by Passenger Name, Mobile, Invoice No, PNR, or Ticket No..." />
             <button class="btn btn-primary" onclick="runUniversalSearch()">Search</button>
@@ -953,19 +842,19 @@
         <div id="uniSearchResults"></div>
       </section>
 
-      <!-- ==================== TAB 10: REPORTS ==================== -->
+      <!-- REPORTS -->
       <section id="reportsTab" class="section-view">
         <div class="card">
           <div class="card-title">
-            <span>?? Financial & Operational Reports</span>
+            <span id="titleReports"></span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-success btn-sm" onclick="exportReportExcel()">?? Export Excel</button>
-              <button class="btn btn-outline btn-sm" onclick="window.print()">??? Print / PDF</button>
+              <button class="btn btn-success btn-sm" id="btnExportExcel" onclick="exportReportExcel()"></button>
+              <button class="btn btn-outline btn-sm" id="btnPrintRep" onclick="window.print()"></button>
             </div>
           </div>
           <div class="grid-4" style="margin-bottom:16px;">
             <select id="repType" class="form-control">
-              <option value="DAILY_SALES">Daily / Date-to-Date Sales & Profit Report</option>
+              <option value="DAILY_SALES">Daily / Date-to-Date Sales &amp; Profit Report</option>
               <option value="CUSTOMER_PENDING">Customer Pending Balance Report</option>
               <option value="REFUND_REPORT">Refund Report</option>
               <option value="AGENT_WISE" class="admin-only">Agent-wise Performance Report</option>
@@ -983,10 +872,10 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 11: EXPENSES (ADMIN) ==================== -->
+      <!-- EXPENSES -->
       <section id="expensesTab" class="section-view admin-only">
         <div class="card">
-          <div class="card-title">?? Record Agency Expense</div>
+          <div class="card-title" id="titleExpenses"></div>
           <form id="expenseForm" class="grid-3">
             <div class="form-group"><label>Date</label><input type="date" id="expDate" class="form-control" required /></div>
             <div class="form-group">
@@ -1015,15 +904,15 @@
           </form>
         </div>
         <div class="card">
-          <div class="card-title">?? Recorded Agency Expenses</div>
+          <div class="card-title" id="titleExpensesList"></div>
           <div class="table-wrap" id="expensesTable"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 12: ADMIN USER MANAGEMENT ==================== -->
+      <!-- USER MANAGEMENT -->
       <section id="usersTab" class="section-view admin-only">
         <div class="card">
-          <div class="card-title">?? Create New Agent Account</div>
+          <div class="card-title" id="titleCreateAgent"></div>
           <form id="createAgentForm" class="grid-3">
             <input type="text" id="agFullName" class="form-control" placeholder="Agent Full Name *" required />
             <input type="text" id="agMobile" class="form-control" placeholder="Mobile Number *" required />
@@ -1034,30 +923,30 @@
           </form>
         </div>
         <div class="card">
-          <div class="card-title">?? All Agents & Performance Summary</div>
+          <div class="card-title" id="titleUsersList"></div>
           <div class="table-wrap" id="usersTable"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 13: SETTINGS, SLIDESHOW (4-5 PHOTOS) & AUDIT LOGS ==================== -->
+      <!-- SETTINGS & SLIDESHOW -->
       <section id="settingsTab" class="section-view admin-only">
         <div class="card">
-          <div class="card-title">??? Sidebar Mini Slideshow Manager (Upload / Set 4–5 Travel Photos)</div>
+          <div class="card-title" id="titleSlideshow"></div>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
-            Admin can configure up to 5 promotional slides displayed in the sidebar for all users. Paste image links or choose local images (auto-resized).
+            Admin can configure up to 5 promotional slides displayed in the sidebar for all users. Paste image URLs or upload local images.
           </p>
           <div id="slidesEditorList"></div>
-          <button class="btn btn-primary" style="margin-top:12px;" onclick="saveSlideshowAdmin()">?? Save Slideshow Photos</button>
+          <button class="btn btn-primary" style="margin-top:12px;" id="btnSaveSlides" onclick="saveSlideshowAdmin()"></button>
         </div>
 
         <div class="card">
-          <div class="card-title">?? Company & Flight Reminder Settings</div>
+          <div class="card-title" id="titleSettings"></div>
           <div id="settingsFormWrap"></div>
           <button class="btn btn-success" style="margin-top:12px;" onclick="saveSettingsAdmin()">Save Settings</button>
         </div>
 
         <div class="card">
-          <div class="card-title">??? Security & Financial Audit Log</div>
+          <div class="card-title" id="titleAudit"></div>
           <div class="table-wrap" id="auditLogTable"></div>
         </div>
       </section>
@@ -1066,12 +955,12 @@
   </div>
 </div>
 
-<!-- ==================== ADMIN EDIT BOOKING MODAL ==================== -->
+<!-- ADMIN EDIT MODAL -->
 <div id="editBookingModal">
   <div class="modal-card">
     <div class="card-title">
-      <span>?? Admin Edit Booking & Status</span>
-      <button class="btn btn-outline btn-sm" onclick="closeEditModal()">?</button>
+      <span id="titleEditModal"></span>
+      <button class="btn btn-outline btn-sm" onclick="closeEditModal()">âœ•</button>
     </div>
     <form id="adminEditBookingForm">
       <input type="hidden" id="edBookingId" />
@@ -1085,15 +974,8 @@
         <div class="form-group"><label>Net Amount (SAR)</label><input type="number" step="0.01" id="edNet" class="form-control" required /></div>
         <div class="form-group"><label>Sale Amount (SAR)</label><input type="number" step="0.01" id="edSale" class="form-control" required /></div>
         <div class="form-group">
-          <label>Status (With Emoji Indicator)</label>
-          <select id="edStatus" class="form-control">
-            <option value="PAID">? PAID</option>
-            <option value="PARTIAL">? PARTIAL</option>
-            <option value="UNPAID">? UNPAID</option>
-            <option value="REFUND PENDING">?? REFUND PENDING</option>
-            <option value="REFUNDED">?? REFUNDED</option>
-            <option value="CANCELLED">?? CANCELLED</option>
-          </select>
+          <label>Status</label>
+          <select id="edStatus" class="form-control"></select>
         </div>
         <div class="form-group"><label>Remarks</label><input type="text" id="edRemarks" class="form-control" /></div>
       </div>
@@ -1105,10 +987,10 @@
   </div>
 </div>
 
-<!-- ==================== CELEBRATORY EMOJI FEEDBACK POPUP ==================== -->
+<!-- CELEBRATORY EMOJI POPUP -->
 <div id="emojiModal" onclick="this.style.display='none'">
   <div class="emoji-box" onclick="event.stopPropagation()">
-    <span class="big-emoji" id="emojiIcon">????</span>
+    <span class="big-emoji" id="emojiIcon"></span>
     <h3 id="emojiTitle" style="font-size:20px;font-weight:800;margin-bottom:8px;">Success!</h3>
     <p id="emojiMessage" style="font-size:14px;color:var(--muted);margin-bottom:18px;"></p>
     <button class="btn btn-primary" onclick="document.getElementById('emojiModal').style.display='none'">Continue</button>
@@ -1117,11 +999,107 @@
 
 <script>
   /**
-   * ==========================================================================
-   * PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW (Step 13 of Guide)
-   * ==========================================================================
+   * Paste your Google Apps Script Web App URL below:
    */
   const API_URL = "https://script.google.com/macros/s/AKfycbxDNcDQmsq4O8usbJheImc5lWc1TST6GqiiYr1fv1olglBTUn0qewOtNkYGlHTy_jea/exec";
+
+  // Safe Unicode Emoji Helper (prevents ?? encoding issues on GitHub Pages)
+  const E = {
+    plane: "\u2708\uFE0F",
+    party: "\uD83C\uDF89",
+    check: "\u2705",
+    hourglass: "\u23F3",
+    cross: "\u274C",
+    refresh: "\uD83D\uDD04",
+    moneyFly: "\uD83D\uDCB8",
+    ban: "\uD83D\uDEAB",
+    moneyBag: "\uD83D\uDCB0",
+    bell: "\uD83D\uDD14",
+    chartUp: "\uD83D\uDCC8",
+    barChart: "\uD83D\uDCCA",
+    building: "\uD83C\uDFE2",
+    bank: "\uD83C\uDFE6",
+    ticket: "\uD83C\uDFAB",
+    list: "\uD83D\uDCCB",
+    card: "\uD83D\uDCB3",
+    receipt: "\uD83E\uDDFE",
+    search: "\uD83D\uDD0E",
+    print: "\uD83D\uDDA8\uFE0F",
+    share: "\uD83D\uDCF2",
+    excel: "\uD83D\uDCE5",
+    edit: "\u270F\uFE0F",
+    trash: "\uD83D\uDDD1\uFE0F",
+    shield: "\uD83D\uDEE1\uFE0F",
+    user: "\uD83D\uDC64",
+    users: "\uD83D\uDC65",
+    lock: "\uD83D\uDD10",
+    key: "\uD83D\uDD11",
+    img: "\uD83D\uDDBC\uFE0F",
+    gear: "\u2699\uFE0F",
+    warn: "\u26A0\uFE0F",
+    calendar: "\uD83D\uDCC5",
+    trophy: "\uD83C\uDFC6"
+  };
+
+  const STATUS_EMOJIS = {
+    "PAID": E.check + " PAID",
+    "PARTIAL": E.hourglass + " PARTIAL",
+    "UNPAID": E.cross + " UNPAID",
+    "REFUND PENDING": E.refresh + " REFUND PENDING",
+    "REFUNDED": E.moneyFly + " REFUNDED",
+    "CANCELLED": E.ban + " CANCELLED"
+  };
+
+  function hydrateStaticEmojis() {
+    document.getElementById("loginPill").textContent = E.plane + " JEDDAH HEAD OFFICE \u2022 0596665234";
+    document.getElementById("bellHeadTitle").textContent = E.plane + " Upcoming Flights (Next 48 Hours)";
+    document.getElementById("lblDateFilter").textContent = E.calendar + " Date Filter:";
+    document.getElementById("btnReminderCheck").textContent = E.bell + " Run 2-Day Reminder Check";
+    document.getElementById("titleDailyChart").textContent = E.chartUp + " Daily Sales (SAR)";
+    document.getElementById("titleStatusChart").textContent = E.barChart + " Booking Status Breakdown";
+    document.getElementById("titleMonthlyChart").textContent = E.moneyBag + " Monthly Profit Trend (SAR)";
+    document.getElementById("titleAgentChart").textContent = E.trophy + " Agent Performance (SAR)";
+    document.getElementById("titleSupplierChart").textContent = E.building + " Supplier Sales Distribution";
+    document.getElementById("titleCashBankChart").textContent = E.bank + " Cash vs Bank Balance (SAR)";
+    document.getElementById("titleRecentBookings").textContent = E.plane + " Recent Ticket Bookings";
+    document.getElementById("titleNewBooking").textContent = E.ticket + " New Ticket Booking & Instant Invoice Generator";
+    document.getElementById("titleAllBookings").textContent = E.list + " Ticket Bookings Register";
+    document.getElementById("titleCustPay").textContent = E.card + " Record Customer Payment";
+    document.getElementById("titleCustPayHist").textContent = E.list + " Customer Payment Transactions";
+    document.getElementById("titleAddSup").textContent = E.building + " Add New Supplier";
+    document.getElementById("titleSupBal").textContent = E.barChart + " Supplier Balances & Dedicated Sheets";
+    document.getElementById("titleSupPay").textContent = E.bank + " Record Supplier Payment";
+    document.getElementById("titleSupLed").textContent = E.receipt + " Supplier Double-Entry Ledger";
+    document.getElementById("titleRefund").textContent = E.refresh + " Ticket Refund & Cancellation Processor";
+    document.getElementById("titleRefundList").textContent = E.list + " Refund Records";
+    document.getElementById("titleInvoice").textContent = E.receipt + " Search & Print Official A4 Invoice";
+    document.getElementById("btnPrintInv").textContent = E.print + " Print A4 / Download PDF";
+    document.getElementById("btnShareInv").textContent = E.share + " Share Invoice";
+    document.getElementById("titleSearch").textContent = E.search + " Universal Booking, Payment & Refund Search";
+    document.getElementById("titleReports").textContent = E.barChart + " Financial & Operational Reports";
+    document.getElementById("btnExportExcel").textContent = E.excel + " Export Excel";
+    document.getElementById("btnPrintRep").textContent = E.print + " Print / PDF";
+    document.getElementById("titleExpenses").textContent = E.moneyFly + " Record Agency Expense";
+    document.getElementById("titleExpensesList").textContent = E.receipt + " Recorded Agency Expenses";
+    document.getElementById("titleCreateAgent").textContent = E.user + " Create New Agent Account";
+    document.getElementById("titleUsersList").textContent = E.users + " All Agents & Performance Summary";
+    document.getElementById("titleSlideshow").textContent = E.img + " Sidebar Mini Slideshow Manager (4-5 Travel Photos)";
+    document.getElementById("btnSaveSlides").textContent = E.img + " Save Slideshow Photos";
+    document.getElementById("titleSettings").textContent = E.gear + " Company & Flight Reminder Settings";
+    document.getElementById("titleAudit").textContent = E.shield + " Security & Financial Audit Log";
+    document.getElementById("titleEditModal").textContent = E.edit + " Admin Edit Booking & Status";
+
+    const statusOptions = `
+      <option value="PAID">${STATUS_EMOJIS["PAID"]}</option>
+      <option value="PARTIAL">${STATUS_EMOJIS["PARTIAL"]}</option>
+      <option value="UNPAID">${STATUS_EMOJIS["UNPAID"]}</option>
+      <option value="REFUND PENDING">${STATUS_EMOJIS["REFUND PENDING"]}</option>
+      <option value="REFUNDED">${STATUS_EMOJIS["REFUNDED"]}</option>
+      <option value="CANCELLED">${STATUS_EMOJIS["CANCELLED"]}</option>
+    `;
+    document.getElementById("edStatus").innerHTML = statusOptions;
+    document.getElementById("filterBookingStatus").innerHTML = `<option value="ALL">All Statuses</option>` + statusOptions;
+  }
 
   let CURRENT_USER = null;
   let SESSION_TOKEN = localStorage.getItem("AHT_TOKEN") || "";
@@ -1132,19 +1110,9 @@
   let LAST_REPORT_ROWS = [];
   let CURRENT_INVOICE_OBJ = null;
 
-  // Status -> Emoji Mapper
-  const STATUS_EMOJIS = {
-    "PAID": "? PAID",
-    "PARTIAL": "? PARTIAL",
-    "UNPAID": "? UNPAID",
-    "REFUND PENDING": "?? REFUND PENDING",
-    "REFUNDED": "?? REFUNDED",
-    "CANCELLED": "?? CANCELLED"
-  };
-
   function renderStatusBadge(status) {
     const clean = String(status || "UNPAID").toUpperCase();
-    const label = STATUS_EMOJIS[clean] || ("?? " + clean);
+    const label = STATUS_EMOJIS[clean] || (E.ticket + " " + clean);
     const cls = "st-" + clean.replace(/\s+/g, "_");
     return `<span class="badge-status ${cls}">${label}</span>`;
   }
@@ -1174,8 +1142,8 @@
     return data;
   }
 
-  // Auto-restore session on page load
   window.addEventListener("DOMContentLoaded", async () => {
+    hydrateStaticEmojis();
     const today = new Date().toISOString().slice(0, 10);
     document.getElementById("bkDate").value = today;
     document.getElementById("rfDate").value = today;
@@ -1191,7 +1159,6 @@
     }
   });
 
-  // LOGIN
   document.getElementById("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = document.getElementById("loginBtn");
@@ -1208,7 +1175,7 @@
     btn.disabled = false;
     if (!res.success) {
       msg.style.color = "#dc2626";
-      msg.textContent = "? " + (res.error || "Login failed.");
+      msg.textContent = E.cross + " " + (res.error || "Login failed.");
       return;
     }
 
@@ -1234,7 +1201,7 @@
     document.getElementById("loginView").style.display = "none";
     document.getElementById("appShell").style.display = "block";
     document.getElementById("bkAgentName").value = user.Full_Name;
-    document.getElementById("userRoleSubtitle").textContent = `${user.Full_Name} (${user.Role}) • Branch: ${user.Branch}`;
+    document.getElementById("userRoleSubtitle").textContent = `${user.Full_Name} (${user.Role}) \u2022 Branch: ${user.Branch}`;
 
     const isAdmin = user.Role === "SUPER_ADMIN";
     document.querySelectorAll(".admin-only").forEach(el => {
@@ -1275,10 +1242,9 @@
     document.getElementById("themeIcon").textContent = isDark ? "light_mode" : "dark_mode";
   }
 
-  // SIDEBAR MINI SLIDESHOW (4-5 PHOTOS)
   function startSlideshow(slides) {
     SLIDES_DATA = slides && slides.length ? slides : [
-      { Title: "ALHARBI TRAVEL", Subtitle: "Jeddah HQ • 0596665234", Image_URL: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" }
+      { Title: "ALHARBI TRAVEL", Subtitle: "Jeddah HQ \u2022 0596665234", Image_URL: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" }
     ];
     const dots = document.getElementById("sliderDots");
     dots.innerHTML = SLIDES_DATA.map((_, i) => `<span class="slider-dot ${i===0?'active':''}" onclick="showSlide(${i})"></span>`).join("");
@@ -1297,20 +1263,19 @@
     document.querySelectorAll(".slider-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
   }
 
-  // BELL NOTIFICATIONS (2 DAYS BEFORE FLIGHT)
   async function loadBellNotifications() {
     const res = await apiCall("getBellNotifications");
     if (!res.success) return;
     document.getElementById("bellCount").textContent = res.count || 0;
     const list = document.getElementById("bellList");
     if (!res.notifications || res.notifications.length === 0) {
-      list.innerHTML = `<div class="bell-item">? No flights departing in the next 48 hours.</div>`;
+      list.innerHTML = `<div class="bell-item">${E.check} No flights departing in the next 48 hours.</div>`;
       return;
     }
     list.innerHTML = res.notifications.map(n => `
       <div class="bell-item">
-        <div style="font-weight:800;color:#0f294a;">?? ${n.Passenger_Name} (${n.Airline})</div>
-        <div>PNR: <strong>${n.PNR}</strong> • Inv: <strong>${n.Invoice_No}</strong></div>
+        <div style="font-weight:800;color:#0f294a;">${E.plane} ${n.Passenger_Name} (${n.Airline})</div>
+        <div>PNR: <strong>${n.PNR}</strong> &bull; Inv: <strong>${n.Invoice_No}</strong></div>
         <div>Travel: <strong>${n.Travel_Date}</strong> (${n.Days_Left === 0 ? "TODAY!" : n.Days_Left + " day(s) left"})</div>
         <div style="color:#dc2626;font-weight:700;">Pending: ${n.Customer_Pending} SAR</div>
       </div>
@@ -1323,11 +1288,10 @@
 
   async function triggerRemindersManual() {
     const res = await apiCall("triggerRemindersNow");
-    showEmojiPopup("????", "Flight Reminder Check Complete", res.message || "Reminders checked.");
+    showEmojiPopup(E.bell + E.plane, "Flight Reminder Check Complete", res.message || "Reminders checked.");
     loadBellNotifications();
   }
 
-  // DASHBOARD
   function onDashFilterChange() {
     const v = document.getElementById("dashDateFilter").value;
     document.getElementById("dashStart").style.display = v === "CUSTOM" ? "inline-block" : "none";
@@ -1403,24 +1367,19 @@
     });
   }
 
-  // BOOKING FORM LOGIC
   function toggleReturnDate() {
-    const jt = document.getElementById("bkJourneyType").value;
-    document.getElementById("returnDateGroup").style.display = jt === "RETURN" ? "block" : "none";
+    document.getElementById("returnDateGroup").style.display = document.getElementById("bkJourneyType").value === "RETURN" ? "block" : "none";
   }
 
   function toggleBookingBank() {
-    const pm = document.getElementById("bkPayMethod").value;
-    document.getElementById("bkBankFields").style.display = pm === "BANK TRANSFER" ? "grid" : "none";
+    document.getElementById("bkBankFields").style.display = document.getElementById("bkPayMethod").value === "BANK TRANSFER" ? "grid" : "none";
   }
 
   function calcBookingLive() {
     const net = parseFloat(document.getElementById("bkNet").value) || 0;
     const sale = parseFloat(document.getElementById("bkSale").value) || 0;
     const rec = parseFloat(document.getElementById("bkReceived").value) || 0;
-    const profit = (sale - net).toFixed(2);
-    const pending = Math.max(0, sale - rec).toFixed(2);
-    document.getElementById("bkCalcPreview").value = `Profit: ${profit} SAR | Pending: ${pending} SAR`;
+    document.getElementById("bkCalcPreview").value = `Profit: ${(sale - net).toFixed(2)} SAR | Pending: ${Math.max(0, sale - rec).toFixed(2)} SAR`;
   }
 
   async function loadSuppliersDropdown() {
@@ -1455,18 +1414,17 @@
     });
 
     if (!res.success) {
-      showEmojiPopup("????", "Booking Validation Alert", res.error);
+      showEmojiPopup(E.warn + E.ban, "Booking Validation Alert", res.error);
       return;
     }
 
     document.getElementById("bookingForm").reset();
     document.getElementById("bkDate").value = new Date().toISOString().slice(0, 10);
     document.getElementById("bkAgentName").value = CURRENT_USER.Full_Name;
-    showEmojiPopup("????", "Ticket Booked! Invoice " + res.invoiceNo, `Status: ${STATUS_EMOJIS[res.paymentStatus] || res.paymentStatus}. Invoice PDF saved to Google Drive!`);
+    showEmojiPopup(E.party + E.plane, "Ticket Booked! Invoice " + res.invoiceNo, `Status: ${STATUS_EMOJIS[res.paymentStatus] || res.paymentStatus}. Invoice PDF saved to Google Drive!`);
     loadBellNotifications();
   });
 
-  // ALL BOOKINGS + ADMIN EDIT/DELETE
   async function loadAllBookings() {
     const status = document.getElementById("filterBookingStatus").value;
     const res = await apiCall("getBookings", { status: status });
@@ -1515,10 +1473,10 @@
               <td>${renderStatusBadge(b.Payment_Status)}</td>
               <td>${b.Agent_Name}</td>
               <td>
-                <button class="btn btn-outline btn-sm" onclick="openInvoiceDirectly('${b.Invoice_No}')">??</button>
+                <button class="btn btn-outline btn-sm" onclick="openInvoiceDirectly('${b.Invoice_No}')">${E.receipt}</button>
                 ${isAdmin ? `
-                  <button class="btn btn-primary btn-sm" onclick='openEditBookingModal(${JSON.stringify(b)})'>??</button>
-                  <button class="btn btn-danger btn-sm" onclick="deleteBookingAdmin('${b.Booking_ID}', '${b.Invoice_No}')">???</button>
+                  <button class="btn btn-primary btn-sm" onclick='openEditBookingModal(${JSON.stringify(b)})'>${E.edit}</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteBookingAdmin('${b.Booking_ID}', '${b.Invoice_No}')">${E.trash}</button>
                 ` : ""}
               </td>
             </tr>
@@ -1565,32 +1523,23 @@
     });
     closeEditModal();
     if (res.success) {
-      showEmojiPopup("???", "Booking Updated!", `${res.message} (${STATUS_EMOJIS[statusVal] || statusVal})`);
+      showEmojiPopup(E.edit + E.check, "Booking Updated!", `${res.message} (${STATUS_EMOJIS[statusVal] || statusVal})`);
       loadAllBookings();
-    } else {
-      alert(res.error);
-    }
+    } else alert(res.error);
   });
 
   async function deleteBookingAdmin(bookingId, invoiceNo) {
     if (!confirm(`Are you sure you want to DELETE Invoice ${invoiceNo}? This will be recorded in the Audit Log.`)) return;
     const res = await apiCall("adminDeleteBooking", { bookingId: bookingId });
     if (res.success) {
-      showEmojiPopup("??????", "Record Deleted & Logged", res.message);
+      showEmojiPopup(E.trash + E.shield, "Record Deleted & Logged", res.message);
       loadAllBookings();
-    } else {
-      alert(res.error);
-    }
+    } else alert(res.error);
   }
 
-  // CUSTOMER PAYMENTS
   async function lookupForCustomerPayment() {
-    const q = document.getElementById("cpSearchQuery").value;
-    const res = await apiCall("searchBooking", { query: q });
-    if (!res.success || !res.bookings.length) {
-      alert("Booking not found.");
-      return;
-    }
+    const res = await apiCall("searchBooking", { query: document.getElementById("cpSearchQuery").value });
+    if (!res.success || !res.bookings.length) return alert("Booking not found.");
     const b = res.bookings[0];
     document.getElementById("cpInvoiceNo").value = b.Invoice_No;
     const box = document.getElementById("cpBookingSummary");
@@ -1616,21 +1565,19 @@
       remarks: document.getElementById("cpRemarks").value
     });
     if (!res.success) {
-      showEmojiPopup("???", "Payment Error", res.error);
+      showEmojiPopup(E.warn + E.cross, "Payment Error", res.error);
       return;
     }
     document.getElementById("customerPaymentForm").reset();
-    showEmojiPopup("???", "Customer Payment Recorded!", res.message);
+    showEmojiPopup(E.moneyBag + E.check, "Customer Payment Recorded!", res.message);
     loadCustomerPaymentsList();
   });
 
   async function loadCustomerPaymentsList() {
     const res = await apiCall("getCustomerLedger");
-    if (!res.success) return;
-    document.getElementById("custPaymentsTable").innerHTML = renderGenericTable(res.payments);
+    if (res.success) document.getElementById("custPaymentsTable").innerHTML = renderGenericTable(res.payments);
   }
 
-  // SUPPLIER MANAGEMENT & PAYMENTS
   document.getElementById("addSupplierForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const res = await apiCall("addSupplier", {
@@ -1640,7 +1587,7 @@
     });
     if (res.success) {
       document.getElementById("addSupplierForm").reset();
-      showEmojiPopup("???", "Supplier Created!", res.message);
+      showEmojiPopup(E.building + E.check, "Supplier Created!", res.message);
       loadSuppliersMgmt();
       loadSuppliersDropdown();
     } else alert(res.error);
@@ -1685,19 +1632,16 @@
     });
     if (res.success) {
       document.getElementById("supplierPaymentForm").reset();
-      showEmojiPopup("???", "Supplier Payment Posted!", res.message);
+      showEmojiPopup(E.bank + E.check, "Supplier Payment Posted!", res.message);
       loadSupplierLedgerList();
     } else alert(res.error);
   });
 
   async function loadSupplierLedgerList() {
     const res = await apiCall("getSupplierLedger");
-    if (res.success) {
-      document.getElementById("supplierLedgerTable").innerHTML = renderGenericTable(res.ledger);
-    }
+    if (res.success) document.getElementById("supplierLedgerTable").innerHTML = renderGenericTable(res.ledger);
   }
 
-  // REFUNDS
   async function lookupForRefund() {
     const res = await apiCall("searchBooking", { query: document.getElementById("rfSearchQuery").value });
     if (!res.success || !res.bookings.length) return alert("Original booking not found.");
@@ -1726,7 +1670,7 @@
     });
     if (res.success) {
       document.getElementById("refundForm").reset();
-      showEmojiPopup("????", "Refund Processed!", `${res.message} | Customer Refund Payable: ${res.customerRefundPayable} SAR`);
+      showEmojiPopup(E.refresh + E.moneyFly, "Refund Processed!", `${res.message} | Customer Refund Payable: ${res.customerRefundPayable} SAR`);
       loadRefundsList();
     } else alert(res.error);
   });
@@ -1736,7 +1680,6 @@
     if (res.success) document.getElementById("refundsTable").innerHTML = renderGenericTable(res.refunds);
   }
 
-  // INVOICE GENERATOR
   function openInvoiceDirectly(invNo) {
     switchTab("invoiceTab", document.querySelector('[data-tab="invoiceTab"]'));
     document.getElementById("invSearchInput").value = invNo;
@@ -1744,8 +1687,7 @@
   }
 
   async function fetchInvoiceForPrint() {
-    const q = document.getElementById("invSearchInput").value;
-    const res = await apiCall("getInvoice", { query: q });
+    const res = await apiCall("getInvoice", { query: document.getElementById("invSearchInput").value });
     if (!res.success) return alert(res.error);
     const inv = res.invoice;
     CURRENT_INVOICE_OBJ = inv;
@@ -1780,30 +1722,28 @@
     if (!CURRENT_INVOICE_OBJ) return alert("Load an invoice first.");
     const i = CURRENT_INVOICE_OBJ;
     const text = encodeURIComponent(
-      `?? *ALHARBI TRAVEL — OFFICIAL INVOICE*\n` +
+      `${E.plane} *ALHARBI TRAVEL \u2014 OFFICIAL INVOICE*\n` +
       `Invoice: *${i.Invoice_No}*\n` +
       `Passenger: *${i.Passenger_Name}*\n` +
       `Airline: ${i.Airline} | PNR: *${i.PNR}*\n` +
       `Travel Date: ${i.Travel_Date}\n` +
       `Total: ${i.Sale_Amount} SAR | Paid: ${i.Amount_Paid} SAR\n` +
       `Remaining Balance: *${i.Customer_Pending} SAR*\n` +
-      `Jeddah Office • Mob: 0596665234`
+      `Jeddah Office \u2022 Mob: 0596665234`
     );
     window.open(`https://wa.me/?text=${text}`, "_blank");
   }
 
-  // UNIVERSAL SEARCH
   async function runUniversalSearch() {
     const res = await apiCall("searchBooking", { query: document.getElementById("uniSearchInput").value });
     if (!res.success) return alert(res.error);
     document.getElementById("uniSearchResults").innerHTML = `
-      <div class="card"><div class="card-title">?? Matching Bookings (${res.bookings.length})</div><div class="table-wrap">${buildBookingsTableHtml(res.bookings)}</div></div>
-      <div class="card"><div class="card-title">?? Payment History (${res.payments.length})</div><div class="table-wrap">${renderGenericTable(res.payments)}</div></div>
-      <div class="card"><div class="card-title">?? Refund History (${res.refunds.length})</div><div class="table-wrap">${renderGenericTable(res.refunds)}</div></div>
+      <div class="card"><div class="card-title">${E.ticket} Matching Bookings (${res.bookings.length})</div><div class="table-wrap">${buildBookingsTableHtml(res.bookings)}</div></div>
+      <div class="card"><div class="card-title">${E.card} Payment History (${res.payments.length})</div><div class="table-wrap">${renderGenericTable(res.payments)}</div></div>
+      <div class="card"><div class="card-title">${E.refresh} Refund History (${res.refunds.length})</div><div class="table-wrap">${renderGenericTable(res.refunds)}</div></div>
     `;
   }
 
-  // REPORTS + EXCEL EXPORT
   async function loadReport() {
     const res = await apiCall("getReports", {
       reportType: document.getElementById("repType").value,
@@ -1824,7 +1764,6 @@
     XLSX.writeFile(wb, `ALHARBI_TRAVEL_REPORT_${new Date().toISOString().slice(0,10)}.xlsx`);
   }
 
-  // EXPENSES
   document.getElementById("expenseForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const res = await apiCall("recordExpense", {
@@ -1836,7 +1775,7 @@
     });
     if (res.success) {
       document.getElementById("expenseForm").reset();
-      showEmojiPopup("???", "Expense Recorded!", res.message);
+      showEmojiPopup(E.receipt + E.check, "Expense Recorded!", res.message);
       loadExpensesList();
     } else alert(res.error);
   });
@@ -1846,7 +1785,6 @@
     if (res.success) document.getElementById("expensesTable").innerHTML = renderGenericTable(res.expenses);
   }
 
-  // ADMIN USER MANAGEMENT
   document.getElementById("createAgentForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const res = await apiCall("createAgent", {
@@ -1858,7 +1796,7 @@
     });
     if (res.success) {
       document.getElementById("createAgentForm").reset();
-      showEmojiPopup("????", "Agent Created!", res.message);
+      showEmojiPopup(E.user + E.party, "Agent Created!", res.message);
       loadUsersList();
     } else alert(res.error);
   });
@@ -1894,22 +1832,19 @@
 
   async function toggleUserActive(userId, activate) {
     const res = await apiCall("deactivateAgent", { userId: userId, activate: activate });
-    if (res.success) { showEmojiPopup("???", "Account Status Updated", res.message); loadUsersList(); }
+    if (res.success) { showEmojiPopup(E.lock + E.check, "Account Status Updated", res.message); loadUsersList(); }
   }
 
   async function promptResetPass(userId) {
     const p = prompt("Enter new password for user (min 6 characters):");
     if (!p) return;
     const res = await apiCall("resetAgentPassword", { userId: userId, newPassword: p });
-    if (res.success) showEmojiPopup("???", "Password Reset!", res.message);
+    if (res.success) showEmojiPopup(E.key + E.check, "Password Reset!", res.message);
     else alert(res.error);
   }
 
-  // SETTINGS, SLIDESHOW EDITOR (4-5 PHOTOS) & AUDIT LOGS
   async function loadSettingsAndLogs() {
     const [setRes, logRes] = await Promise.all([apiCall("getSettings"), apiCall("getAuditLogs")]);
-
-    // Render 5 slide slots for Admin
     const slots = [0, 1, 2, 3, 4].map(i => SLIDES_DATA[i] || { Title: "", Subtitle: "", Image_URL: "" });
     document.getElementById("slidesEditorList").innerHTML = slots.map((s, i) => `
       <div class="grid-4" style="margin-bottom:10px;align-items:center;">
@@ -1967,7 +1902,7 @@
     const res = await apiCall("manageSlideshow", { mode: "SAVE_ALL", slides: slides });
     if (res.success) {
       startSlideshow(res.slideshow);
-      showEmojiPopup("????", "Slideshow Updated!", res.message);
+      showEmojiPopup(E.img + E.check, "Slideshow Updated!", res.message);
     }
   }
 
@@ -1975,7 +1910,7 @@
     const settings = {};
     document.querySelectorAll(".set-input").forEach(inp => { settings[inp.dataset.key] = inp.value; });
     const res = await apiCall("updateSettings", { settings: settings });
-    if (res.success) showEmojiPopup("???", "Settings Saved!", res.message);
+    if (res.success) showEmojiPopup(E.gear + E.check, "Settings Saved!", res.message);
   }
 
   function renderGenericTable(rows) {
