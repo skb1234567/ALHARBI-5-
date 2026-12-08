@@ -159,18 +159,59 @@
     }
     .nav-item.active { border-left: 4px solid #38bdf8; }
 
-    .sidebar-slider {
-      margin: 10px 12px 16px;
-      border-radius: 14px;
+    /* DASHBOARD TOP HERO SLIDESHOW (MAIN AREA AT TOP) */
+    .dash-hero-slider {
+      position: relative;
+      border-radius: 18px;
       overflow: hidden;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      background: #091a30;
     }
-    .sidebar-slider img { width: 100%; height: 125px; object-fit: cover; display: block; }
-    .slider-caption { padding: 8px 10px; font-size: 11px; background: rgba(9, 26, 48, 0.9); }
-    .slider-dots { display: flex; gap: 4px; justify-content: center; padding-bottom: 6px; background: rgba(9, 26, 48, 0.9); }
-    .slider-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; }
-    .slider-dot.active { background: #38bdf8; width: 14px; border-radius: 4px; }
+    .dash-hero-slider img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .dash-hero-slider img { height: 155px; }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(9, 26, 48, 0.86) 0%, rgba(9, 26, 48, 0.42) 60%, rgba(9, 26, 48, 0.15) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px 24px;
+      color: #ffffff;
+    }
+    .hero-title { font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
+    .hero-sub { font-size: 13px; color: #e2e8f0; margin-top: 3px; }
+    .hero-controls {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+    }
+    .hero-nav-btn {
+      width: 30px; height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(9,26,48,0.65);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .slider-dots { display: flex; gap: 5px; align-items: center; margin-left: 4px; }
+    .slider-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; }
+    .slider-dot.active { background: #38bdf8; width: 18px; border-radius: 5px; }
 
     .main-wrap { margin-left: 270px; min-height: 100vh; display: flex; flex-direction: column; }
     .topbar {
@@ -459,15 +500,6 @@
         <span class="material-icons-round">logout</span> Logout
       </div>
     </nav>
-
-    <div class="sidebar-slider" id="sidebarSlider">
-      <img id="slideImg" src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80" alt="Alharbi Travel">
-      <div class="slider-caption">
-        <div id="slideTitle" style="font-weight:800;color:#fff;">Umrah &amp; Hajj Packages</div>
-        <div id="slideSub" style="color:#cbd5e1;font-size:10px;">Jeddah &bull; 0596665234</div>
-      </div>
-      <div class="slider-dots" id="sliderDots"></div>
-    </div>
   </aside>
 
   <div class="main-wrap">
@@ -502,8 +534,23 @@
 
     <div class="content-area">
 
-      <!-- DASHBOARD -->
+      <!-- ==================== DASHBOARD ==================== -->
       <section id="dashboardTab" class="section-view active">
+
+        <!-- TOP SLIDESHOW INSIDE DASHBOARD MAIN AREA -->
+        <div class="dash-hero-slider" id="dashTopSlider">
+          <img id="slideImg" src="" alt="ALHARBI TRAVEL Banner" />
+          <div class="hero-overlay">
+            <div class="hero-title" id="slideTitle">ALHARBI TRAVEL</div>
+            <div class="hero-sub" id="slideSub">Jeddah HQ &bull; 0596665234</div>
+          </div>
+          <div class="hero-controls">
+            <button type="button" class="hero-nav-btn" onclick="prevSlide()" title="Previous">&lsaquo;</button>
+            <button type="button" class="hero-nav-btn" onclick="nextSlide()" title="Next">&rsaquo;</button>
+            <div class="slider-dots" id="sliderDots"></div>
+          </div>
+        </div>
+
         <div class="card" style="padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <strong id="lblDateFilter"></strong>
@@ -933,7 +980,7 @@
         <div class="card">
           <div class="card-title" id="titleSlideshow"></div>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
-            Admin can configure up to 5 promotional slides displayed in the sidebar for all users. Paste image URLs or upload local images.
+            Configure up to 5 travel banner slides shown at the top of the dashboard. Paste direct image links or upload photos.
           </p>
           <div id="slidesEditorList"></div>
           <button class="btn btn-primary" style="margin-top:12px;" id="btnSaveSlides" onclick="saveSlideshowAdmin()"></button>
@@ -960,7 +1007,7 @@
   <div class="modal-card">
     <div class="card-title">
       <span id="titleEditModal"></span>
-      <button class="btn btn-outline btn-sm" onclick="closeEditModal()">✕</button>
+      <button class="btn btn-outline btn-sm" onclick="closeEditModal()">&#10005;</button>
     </div>
     <form id="adminEditBookingForm">
       <input type="hidden" id="edBookingId" />
@@ -1003,7 +1050,6 @@
    */
   const API_URL = "https://script.google.com/macros/s/AKfycbxDNcDQmsq4O8usbJheImc5lWc1TST6GqiiYr1fv1olglBTUn0qewOtNkYGlHTy_jea/exec";
 
-  // Safe Unicode Emoji Helper (prevents ?? encoding issues on GitHub Pages)
   const E = {
     plane: "\u2708\uFE0F",
     party: "\uD83C\uDF89",
@@ -1040,6 +1086,43 @@
     calendar: "\uD83D\uDCC5",
     trophy: "\uD83C\uDFC6"
   };
+
+  function makeBannerSvg(c1, c2, badgeText, heading, subText) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+      <rect width="1200" height="260" fill="url(#g)"/>
+      <circle cx="1040" cy="60" r="140" fill="rgba(255,255,255,0.07)"/>
+      <circle cx="920" cy="210" r="190" fill="rgba(255,255,255,0.05)"/>
+      <rect x="650" y="36" width="210" height="32" rx="16" fill="rgba(255,255,255,0.18)"/>
+      <text x="755" y="57" fill="#ffffff" font-size="14" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">${badgeText}</text>
+      <text x="650" y="112" fill="#ffffff" font-size="34" font-family="Arial, sans-serif" font-weight="bold">${heading}</text>
+      <text x="650" y="150" fill="#e2e8f0" font-size="18" font-family="Arial, sans-serif">${subText}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  const DEFAULT_BANNERS = [
+    {
+      Title: "ALHARBI TRAVEL — JEDDAH HEAD OFFICE",
+      Subtitle: "Worldwide Flight Ticketing, Instant PNR & Best Fares • Call 0596665234",
+      Image_URL: makeBannerSvg("#091a30", "#1d4ed8", "FLIGHT TICKETING", "ALHARBI TRAVEL", "Jeddah Office • Mob: 0596665234")
+    },
+    {
+      Title: "UMRAH & GROUP TRAVEL PACKAGES",
+      Subtitle: "Dedicated Consolidator Desk • Universal, Fursan Asia, Al Hind, Riya & Citylink",
+      Image_URL: makeBannerSvg("#0f294a", "#0284c7", "UMRAH & CONSOLIDATORS", "24/7 RESERVATION DESK", "Instant Issue • SAR Accounting")
+    },
+    {
+      Title: "AUTOMATIC 2-DAY FLIGHT REMINDERS",
+      Subtitle: "Smart Flight Alert Bell & Automated Reminder Tracking Before Departure",
+      Image_URL: makeBannerSvg("#1e1b4b", "#2563eb", "FLIGHT ALERTS", "2-DAY PRE-FLIGHT REMINDER", "Never Miss a Passenger Departure")
+    },
+    {
+      Title: "COMPLETE ACCOUNTING & A4 INVOICES",
+      Subtitle: "Auto AHT01+ Invoices, QR & Barcode Verification, Cash/Bank & Refund Ledgers",
+      Image_URL: makeBannerSvg("#0f294a", "#0f766e", "ERP ACCOUNTING", "AHT INVOICES & LEDGERS", "Real-Time Profit, Pending & Refunds")
+    }
+  ];
 
   const STATUS_EMOJIS = {
     "PAID": E.check + " PAID",
@@ -1083,7 +1166,7 @@
     document.getElementById("titleExpensesList").textContent = E.receipt + " Recorded Agency Expenses";
     document.getElementById("titleCreateAgent").textContent = E.user + " Create New Agent Account";
     document.getElementById("titleUsersList").textContent = E.users + " All Agents & Performance Summary";
-    document.getElementById("titleSlideshow").textContent = E.img + " Sidebar Mini Slideshow Manager (4-5 Travel Photos)";
+    document.getElementById("titleSlideshow").textContent = E.img + " Dashboard Top Slideshow Manager (4-5 Travel Photos)";
     document.getElementById("btnSaveSlides").textContent = E.img + " Save Slideshow Photos";
     document.getElementById("titleSettings").textContent = E.gear + " Company & Flight Reminder Settings";
     document.getElementById("titleAudit").textContent = E.shield + " Security & Financial Audit Log";
@@ -1103,7 +1186,7 @@
 
   let CURRENT_USER = null;
   let SESSION_TOKEN = localStorage.getItem("AHT_TOKEN") || "";
-  let SLIDES_DATA = [];
+  let SLIDES_DATA = DEFAULT_BANNERS.slice();
   let SLIDE_INDEX = 0;
   let SLIDE_TIMER = null;
   let CHARTS = {};
@@ -1144,6 +1227,7 @@
 
   window.addEventListener("DOMContentLoaded", async () => {
     hydrateStaticEmojis();
+    startSlideshow(DEFAULT_BANNERS);
     const today = new Date().toISOString().slice(0, 10);
     document.getElementById("bkDate").value = today;
     document.getElementById("rfDate").value = today;
@@ -1208,7 +1292,7 @@
       if (!isAdmin) el.style.display = "none";
     });
 
-    startSlideshow(slides);
+    startSlideshow(slides && slides.length ? slides : DEFAULT_BANNERS);
     loadDashboard();
     loadBellNotifications();
     loadSuppliersDropdown();
@@ -1243,23 +1327,35 @@
   }
 
   function startSlideshow(slides) {
-    SLIDES_DATA = slides && slides.length ? slides : [
-      { Title: "ALHARBI TRAVEL", Subtitle: "Jeddah HQ \u2022 0596665234", Image_URL: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" }
-    ];
+    const valid = (Array.isArray(slides) ? slides : []).filter(s => s && s.Image_URL && !String(s.Image_URL).includes("unsplash.com"));
+    SLIDES_DATA = valid.length ? valid.slice(0, 5) : DEFAULT_BANNERS.slice();
     const dots = document.getElementById("sliderDots");
     dots.innerHTML = SLIDES_DATA.map((_, i) => `<span class="slider-dot ${i===0?'active':''}" onclick="showSlide(${i})"></span>`).join("");
     showSlide(0);
     if (SLIDE_TIMER) clearInterval(SLIDE_TIMER);
-    SLIDE_TIMER = setInterval(() => showSlide((SLIDE_INDEX + 1) % SLIDES_DATA.length), 4500);
+    SLIDE_TIMER = setInterval(() => nextSlide(), 4500);
+  }
+
+  function prevSlide() {
+    showSlide((SLIDE_INDEX - 1 + SLIDES_DATA.length) % SLIDES_DATA.length);
+  }
+
+  function nextSlide() {
+    showSlide((SLIDE_INDEX + 1) % SLIDES_DATA.length);
   }
 
   function showSlide(idx) {
     SLIDE_INDEX = idx;
     const s = SLIDES_DATA[idx];
     if (!s) return;
-    document.getElementById("slideImg").src = s.Image_URL;
-    document.getElementById("slideTitle").textContent = s.Title;
-    document.getElementById("slideSub").textContent = s.Subtitle;
+    const imgEl = document.getElementById("slideImg");
+    imgEl.onerror = function() {
+      this.onerror = null;
+      this.src = DEFAULT_BANNERS[idx % DEFAULT_BANNERS.length].Image_URL;
+    };
+    imgEl.src = s.Image_URL;
+    document.getElementById("slideTitle").textContent = s.Title || "ALHARBI TRAVEL";
+    document.getElementById("slideSub").textContent = s.Subtitle || "Jeddah HQ \u2022 0596665234";
     document.querySelectorAll(".slider-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
   }
 
@@ -1306,6 +1402,10 @@
       endDate: document.getElementById("dashEnd").value
     });
     if (!res.success) return;
+
+    if (res.slideshow && res.slideshow.length) {
+      startSlideshow(res.slideshow);
+    }
 
     const c = res.cards;
     const kpis = isAdmin ? [
@@ -1877,7 +1977,7 @@
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement("canvas");
-        const maxW = 480;
+        const maxW = 720;
         const scale = Math.min(1, maxW / img.width);
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
@@ -1901,7 +2001,7 @@
     }
     const res = await apiCall("manageSlideshow", { mode: "SAVE_ALL", slides: slides });
     if (res.success) {
-      startSlideshow(res.slideshow);
+      startSlideshow(slides.length ? slides : res.slideshow);
       showEmojiPopup(E.img + E.check, "Slideshow Updated!", res.message);
     }
   }
